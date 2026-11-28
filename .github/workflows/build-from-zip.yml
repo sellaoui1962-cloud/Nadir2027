@@ -12,8 +12,8 @@ jobs:
           mkdir work
           unzip -q "$(ls *.zip | head -n 1)" -d work
           cd work
-          P=$(dirname "$(find . -name settings.gradle.kts | head -n 1)")
-          echo "PROJECT=$PWD/$P" >> $GITHUB_ENV
+          P=$(realpath "$(dirname "$(find . -name settings.gradle.kts | head -n 1)")")
+          echo "PROJECT=$P" >> $GITHUB_ENV
           if [ -f ../google-services.json ]; then cp ../google-services.json "$P/app/google-services.json"; fi
       - uses: actions/setup-java@v4
         with:
